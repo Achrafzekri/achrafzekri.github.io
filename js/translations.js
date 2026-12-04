@@ -1,4 +1,3 @@
-/* Editable bilingual content. No build step required. */
 window.PORTFOLIO_TRANSLATIONS = {
   "fr": {
     "skip": "Aller au contenu",
@@ -108,7 +107,10 @@ window.PORTFOLIO_TRANSLATIONS = {
     "transportStatus": "ÉTUDE DE CAS DISPONIBLE",
     "transportDescription": "J’ai fiabilisé les exports, construit le modèle et les mesures, rapproché les chiffres, puis proposé des actions de gestion.",
     "transportResult": "<strong>CA +10,5 % · Résultat −36,5 %</strong><br>Cas simulé · Janvier–août 2026 vs 2025",
-    "transportExplore": "Explorer le projet"
+    "transportExplore": "Explorer le projet",
+    "videoHeading": "Au-delà<br>du CV",
+    "videoSubtitle": "Découvrir en vidéo",
+    "videoCoverTitle": "Contrôleur<br>de gestion"
   },
   "en": {
     "skip": "Skip to content",
@@ -218,6 +220,9 @@ window.PORTFOLIO_TRANSLATIONS = {
     "transportStatus": "CASE STUDY AVAILABLE",
     "transportDescription": "I cleaned the exports, built the data model and measures, reconciled the figures, then proposed management actions.",
     "transportResult": "<strong>Revenue +10.5% · Profit −36.5%</strong><br>Simulated case · January–August 2026 vs 2025",
-    "transportExplore": "Explore the project (French)"
+    "transportExplore": "Explore the project (French)",
+    "videoHeading": "Beyond<br>the CV",
+    "videoSubtitle": "Discover my video",
+    "videoCoverTitle": "Management<br>Controller"
   }
 };

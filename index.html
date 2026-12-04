@@ -8,8 +8,10 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/video.css">
 <script defer src="js/translations.js"></script>
-<script defer src="js/main.js"></script></head><body><a data-i18n="skip" href="#main" class="skip" >Aller au contenu</a>
+<script defer src="js/main.js"></script>
+<script defer src="js/video.js"></script></head><body><a data-i18n="skip" href="#main" class="skip" >Aller au contenu</a>
 <header>
 <div class="wrap header"><a class="brand" href="#main"><span class="monogram">AZ<span>.</span></span><span>Achraf Zekri<small data-i18n="brandRole">CONTRÔLEUR DE GESTION</small></span></a>
 <nav id="navigation" aria-label="Navigation principale"><a data-i18n="about" href="#profil" class="" >À propos</a><a data-i18n="skills" href="#competences" class="" >Compétences</a><a data-i18n="projects" href="#projets" class="" >Projets</a><a data-i18n="resume" href="#cv" class="" >CV</a><a data-i18n="contact" href="#contact" class="nav-contact" >Contact</a></nav>
@@ -28,6 +30,29 @@
 <div class="portrait-caption"><span class="tiny"></span><strong>Achraf Zekri</strong>
 <p data-i18n="caption" >Finance, contrôle de gestion<br>& analyse de données</p></div></div></div>
 </section>
+<section id="presentation-video" class="video-intro" aria-labelledby="video-heading">
+<div class="wrap video-intro-grid">
+<div class="video-intro-copy">
+<img class="video-search" src="assets/icons/video/search.svg" width="36" height="36" alt="" aria-hidden="true">
+<h2 id="video-heading" data-i18n="videoHeading">Au-delà<br>du CV</h2>
+<p data-i18n="videoSubtitle">Découvrir en vidéo</p>
+<div class="video-languages" role="group" aria-label="Langue de la vidéo / Video language">
+<button type="button" data-video-lang="fr" aria-pressed="true" lang="fr">Français</button>
+<button type="button" data-video-lang="en" aria-pressed="false" lang="en">English</button>
+</div>
+</div>
+<a class="video-cover" id="video-launch" href="assets/video/presentation-fr.mp4" aria-label="Lire la présentation en français">
+<div class="video-cover-photo"><img src="assets/images/video-cover.webp" alt="Achraf Zekri" width="1024" height="1024" loading="lazy"><img class="video-play-icon" src="assets/icons/video/play.svg" alt="" width="76" height="76" aria-hidden="true"></div>
+<span class="video-cover-title" data-i18n="videoCoverTitle">Contrôleur<br>de gestion</span>
+</a>
+</div>
+</section>
+<dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
+<div class="video-dialog-bar"><span id="video-dialog-title">Présentation — Français</span><button type="button" id="video-close">Fermer</button></div>
+<video id="presentation-player" controls playsinline preload="none"></video>
+<p class="video-error" id="video-error" hidden role="alert"></p>
+<a id="video-direct" href="assets/video/presentation-fr.mp4" target="_blank" rel="noopener">Ouvrir la vidéo</a>
+</dialog>
 <section id="profil" class="section wrap">
 <div class="section-heading">
 <p data-i18n="aboutLabel" class="eyebrow">01 / À PROPOS</p>
