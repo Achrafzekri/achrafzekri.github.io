@@ -7,19 +7,16 @@
   const direct = document.getElementById('video-direct');
   const title = document.getElementById('video-dialog-title');
   const error = document.getElementById('video-error');
-  const choices = [...document.querySelectorAll('[data-video-lang]')];
   let language = document.documentElement.lang === 'en' ? 'en' : 'fr';
   const source = () => `assets/video/presentation-${language}.mp4`;
   function select(lang) {
     language = lang;
     launch.href = direct.href = source();
     launch.setAttribute('aria-label', lang === 'fr' ? 'Lire la présentation en français' : 'Play the English presentation');
-    choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.videoLang === lang)));
     title.textContent = lang === 'fr' ? 'Présentation — Français' : 'Presentation — English';
     close.textContent = lang === 'fr' ? 'Fermer' : 'Close';
     direct.textContent = lang === 'fr' ? 'Ouvrir la vidéo' : 'Open the video';
   }
-  choices.forEach(button => button.addEventListener('click', () => select(button.dataset.videoLang)));
   document.addEventListener('portfolio:language', event => {if (dialog.open) dialog.close(); select(event.detail);});
   launch.addEventListener('click', event => {
     if (typeof dialog.showModal !== 'function') return;
