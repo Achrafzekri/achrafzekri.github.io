@@ -8,10 +8,10 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/video.css?v=3">
+<link rel="stylesheet" href="css/video.css?v=4">
 <script defer src="js/translations.js?v=3"></script>
 <script defer src="js/main.js"></script>
-<script defer src="js/video.js?v=2"></script></head><body><a data-i18n="skip" href="#main" class="skip" >Aller au contenu</a>
+<script defer src="js/video.js?v=4"></script></head><body><a data-i18n="skip" href="#main" class="skip" >Aller au contenu</a>
 <header>
 <div class="wrap header"><a class="brand" href="#main"><span class="monogram">AZ<span>.</span></span><span>Achraf Zekri<small data-i18n="brandRole">CONTRÔLEUR DE GESTION</small></span></a>
 <nav id="navigation" aria-label="Navigation principale"><a data-i18n="about" href="#profil" class="" >À propos</a><a data-i18n="skills" href="#competences" class="" >Compétences</a><a data-i18n="projects" href="#projets" class="" >Projets</a><a data-i18n="resume" href="#cv" class="" >CV</a><a data-i18n="contact" href="#contact" class="nav-contact" >Contact</a></nav>
@@ -39,18 +39,16 @@
 </div>
 <p data-i18n="videoSubtitle">Découvrir en vidéo</p>
 </div>
-<a class="video-cover" id="video-launch" href="assets/video/presentation-fr.mp4" aria-label="Lire la présentation en français">
+<div class="video-stage">
+<button type="button" class="video-cover" id="video-launch" aria-label="Lire la présentation en français">
 <div class="video-cover-photo"><img src="assets/images/video-cover.webp" alt="Achraf Zekri" width="1024" height="1024" loading="lazy"><img class="video-play-icon" src="assets/icons/video/play.svg" alt="" width="76" height="76" aria-hidden="true"></div>
 <span class="video-cover-title" data-i18n="videoCoverTitle">Contrôleur<br>de gestion</span>
-</a>
+</button>
+<video id="presentation-player" controls playsinline preload="none" hidden tabindex="0" aria-label="Présentation vidéo"></video>
+<p class="video-error" id="video-error" hidden role="alert"></p>
+</div>
 </div>
 </section>
-<dialog class="video-dialog" id="video-dialog" aria-labelledby="video-dialog-title">
-<div class="video-dialog-bar"><span id="video-dialog-title">Présentation — Français</span><button type="button" id="video-close">Fermer</button></div>
-<video id="presentation-player" controls playsinline preload="none"></video>
-<p class="video-error" id="video-error" hidden role="alert"></p>
-<a id="video-direct" href="assets/video/presentation-fr.mp4" target="_blank" rel="noopener">Ouvrir la vidéo</a>
-</dialog>
 <section id="profil" class="section wrap">
 <div class="section-heading">
 <p data-i18n="aboutLabel" class="eyebrow">01 / À PROPOS</p>
