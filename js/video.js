@@ -1,35 +1,35 @@
 (() => {
   'use strict';
   const launch = document.getElementById('video-launch');
-  const dialog = document.getElementById('video-dialog');
   const player = document.getElementById('presentation-player');
-  const close = document.getElementById('video-close');
-  const direct = document.getElementById('video-direct');
-  const title = document.getElementById('video-dialog-title');
+  const stage = launch.closest('.video-stage');
   const error = document.getElementById('video-error');
   let language = document.documentElement.lang === 'en' ? 'en' : 'fr';
-  const source = () => `assets/video/presentation-${language}.mp4`;
   function select(lang) {
-    language = lang;
-    launch.href = direct.href = source();
-    launch.setAttribute('aria-label', lang === 'fr' ? 'Lire la présentation en français' : 'Play the English presentation');
-    title.textContent = lang === 'fr' ? 'Présentation — Français' : 'Presentation — English';
-    close.textContent = lang === 'fr' ? 'Fermer' : 'Close';
-    direct.textContent = lang === 'fr' ? 'Ouvrir la vidéo' : 'Open the video';
-  }
-  document.addEventListener('portfolio:language', event => {if (dialog.open) dialog.close(); select(event.detail);});
-  launch.addEventListener('click', event => {
-    if (typeof dialog.showModal !== 'function') return;
-    event.preventDefault();
+    language = lang === 'en' ? 'en' : 'fr';
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    player.hidden = true;
     error.hidden = true;
-    player.src = source();
-    dialog.showModal();
-    document.body.classList.add('video-open');
-    player.play().catch(() => { /* Native play control stays available. */ });
+    stage.classList.remove('is-playing');
+    const label = language === 'fr' ? 'Lire la présentation en français' : 'Play the English presentation';
+    launch.setAttribute('aria-label', label);
+    player.setAttribute('aria-label', label);
+  }
+  document.addEventListener('portfolio:language', event => select(event.detail));
+  launch.addEventListener('click', () => {
+    error.hidden = true;
+    player.src = 'assets/video/presentation-' + language + '.mp4';
+    player.hidden = false;
+    stage.classList.add('is-playing');
+    player.focus({preventScroll:true});
+    player.play().catch(() => { /* Native controls allow retrying playback. */ });
   });
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {if (event.target === dialog) {const box = dialog.getBoundingClientRect();if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();}});
-  dialog.addEventListener('close', () => {player.pause();player.removeAttribute('src');player.load();document.body.classList.remove('video-open');launch.focus();});
-  player.addEventListener('error', () => {if (!player.hasAttribute('src')) return;error.textContent = language === 'fr' ? 'La vidéo ne peut pas être lue ici. Utilisez le lien ci-dessous pour l’ouvrir.' : 'The video cannot be played here. Use the link below to open it.';error.hidden = false;});
+  player.addEventListener('error', () => {
+    if (!player.hasAttribute('src')) return;
+    error.textContent = language === 'fr' ? 'Lecture indisponible. Vérifiez votre connexion et réessayez.' : 'Playback unavailable. Check your connection and try again.';
+    error.hidden = false;
+  });
   select(language);
 })();
