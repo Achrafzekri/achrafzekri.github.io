@@ -38,7 +38,7 @@
   }
   // No history rewrite: UTM parameters remain in the landing URL when language changes.
   document.querySelectorAll('[data-event]').forEach(link => link.addEventListener('click', () => {
-    const params = link.dataset.event === 'linkedin_click' ? {linkedin_location: link.dataset.location} : {};
+    const params = link.dataset.event === 'linkedin_click' ? {linkedin_location: link.dataset.location} : link.dataset.event === 'project_click' ? {project_id: link.dataset.project} : {};
     window.gtag('event', link.dataset.event, params);
   }));
 })();
