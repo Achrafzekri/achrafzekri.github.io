@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rentabilité &amp; performance transport | Achraf Zekri</title>
 <meta name="description" content="Reporting financier mensuel pour une entreprise de transport fictive à Tanger : Excel, Power Query, Power Pivot, DAX.">
+<script>
+(function(){
+  if (location.hostname !== 'achrafzekri.github.io') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+  var analyticsScript = document.createElement('script');
+  analyticsScript.async = true;
+  analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-H097RGQDFC';
+  document.head.appendChild(analyticsScript);
+  gtag('js', new Date());
+  gtag('config', 'G-H097RGQDFC');
+  gtag('event', 'project_view', {project_id: 'transport'});
+})();
+</script>
 <style>
 :root{--ink:#1F2D3D;--paper:#f4f6f8;--card:#fff;--text:#243044;--muted:#5c6b80;--line:#d5dbe3;--amber:#ffb347;--blue:#2f5f8f;--neg:#b5472b;--pos:#1f7a5c;
 --head:"Segoe UI",Arial,sans-serif;--body:"Segoe UI",Arial,sans-serif}
@@ -209,11 +223,17 @@ dialog{border:0;border-radius:8px;padding:1rem;max-width:96vw;max-height:95vh;ba
   </section>
 
   <section id="annexes"><h2>Pour approfondir</h2><details><summary>Voir les TCD et les mesures DAX</summary><p>Les calculs détaillés restent consultables dans le classeur. Ces captures montrent les éléments utilisés pour alimenter le reporting.</p><div class="pair"><a href="img/pivot-1.png"><img src="img/pivot-1.png" loading="lazy" alt="Annexe : tableaux croisés dynamiques, vue 1"></a><a href="img/pivot-2.png"><img src="img/pivot-2.png" loading="lazy" alt="Annexe : tableaux croisés dynamiques, vue 2"></a><a href="img/pivot-3.png"><img src="img/pivot-3.png" loading="lazy" alt="Annexe : tableaux croisés dynamiques, vue 3"></a><a href="img/pivot-4.png"><img src="img/pivot-4.png" loading="lazy" alt="Annexe : tableaux croisés dynamiques, vue 4"></a><a href="img/pivot-5.png"><img src="img/pivot-5.png" loading="lazy" alt="Annexe : tableaux croisés dynamiques, vue 5"></a><a href="img/mesures-dax.png"><img src="img/mesures-dax.png" loading="lazy" alt="Gestionnaire des mesures DAX dans Power Pivot"></a></div></details></section>
-<section id="contact-projet" class="project-contact"><h2>Consulter le classeur ou échanger sur le projet</h2><p>Vous souhaitez obtenir le dossier complet du projet ? Contactez-moi pour en discuter.</p><div class="contact-actions"><a class="btn" href="files/Projet1_TRANSPORT_DTS.xlsx" download>Télécharger le classeur Excel (3,8 Mo)</a><a class="btn btn-contact" href="mailto:achraf.zekri@outlook.com?subject=Projet%20Transport%20-%20Dossier%20complet">Me contacter</a></div><p class="contact-email"><a href="mailto:achraf.zekri@outlook.com">achraf.zekri@outlook.com</a></p></section></main>
+<section id="contact-projet" class="project-contact"><h2>Consulter le classeur ou échanger sur le projet</h2><p>Vous souhaitez obtenir le dossier complet du projet ? Contactez-moi pour en discuter.</p><div class="contact-actions"><a class="btn" href="files/Projet1_TRANSPORT_DTS.xlsx" download data-analytics="project_download">Télécharger le classeur Excel (3,8 Mo)</a><a class="btn btn-contact" href="mailto:achraf.zekri@outlook.com?subject=Projet%20Transport%20-%20Dossier%20complet">Me contacter</a></div><p class="contact-email"><a href="mailto:achraf.zekri@outlook.com">achraf.zekri@outlook.com</a></p></section></main>
 
 <footer><div class="wrap"><strong>Achraf Zekri</strong> · Le contrôle de gestion, côté terrain.<br><a href="../#projets">Retour au portfolio</a> · <a href="https://www.linkedin.com/in/achrafzekri/">LinkedIn</a> · <a href="mailto:achraf.zekri@outlook.com">achraf.zekri@outlook.com</a></div></footer>
 <dialog id="zoom" aria-label="Capture du reporting agrandie"><button type="button" id="closeZoom">Fermer</button><img id="zoomImage" alt=""><p id="zoomCaption"></p><a id="originalImage" target="_blank" rel="noopener">Ouvrir l’image en taille réelle</a></dialog>
 <script>
+// Project interactions use the existing GA4 property; no personal data is sent.
+const projectDownload = document.querySelector('[data-analytics="project_download"]');
+if (projectDownload) projectDownload.addEventListener('click', () => {
+  if (location.hostname === 'achrafzekri.github.io' && typeof window.gtag === 'function')
+    window.gtag('event', 'project_download', {project_id: 'transport', file_name: 'Projet1_TRANSPORT_DTS.xlsx'});
+});
 const modal=document.getElementById('zoom');let trigger;
 document.querySelectorAll('a[href^="img/"]').forEach(a=>a.addEventListener('click',e=>{if(typeof modal.showModal!=='function')return;e.preventDefault();trigger=a;const img=a.querySelector('img');document.getElementById('zoomImage').src=a.getAttribute('href');document.getElementById('zoomImage').alt=img.alt;document.getElementById('zoomCaption').textContent=img.alt;document.getElementById('originalImage').href=a.getAttribute('href');modal.showModal();}));
 document.getElementById('closeZoom').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});modal.addEventListener('close',()=>trigger?.focus());
