@@ -1,30 +1,44 @@
-/* Publications lead the reading flow; the CV follows as a quieter utility band. */
-.publications-section{background:#1F2D3D;color:#fff}
-.publications-section .eyebrow{color:var(--teal);font-size:.875rem;margin-bottom:20px}
-.publications-section h2{max-width:1000px;letter-spacing:-1px;margin-bottom:16px}
-.publications-section p{color:#cbd5de}
-.publications-section .publications-intro{font-size:1.125rem;margin-bottom:36px}
-.publications-heading{border-left:4px solid var(--teal);padding-left:20px;font-size:1.625rem;line-height:1.35;margin:0 0 28px}
-.publication-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.publication-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:28px;border:1px solid #71808e;border-radius:10px;transition:border-color .2s,background-color .2s}
-.publication-card:hover,.publication-card:focus-within{border-color:var(--teal);background:#253647}
-.publication-card .publication-topic{font-size:.875rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);font-weight:650;margin-bottom:20px}
-.publication-card h4{font-size:1.5rem;line-height:1.3;letter-spacing:-.4px;font-weight:600;margin:0 0 18px}
-.publication-card>p:not(.publication-topic){font-size:1rem;line-height:1.65;margin-bottom:28px}
-.publication-card .button{margin-top:auto;font-size:.9375rem;padding:12px 17px;text-align:center;min-height:48px}
-.publications-all{display:inline-block;font-size:1rem;margin-top:30px;padding:8px 0}
-.publications-section a:focus-visible{outline-color:var(--teal)}
-.cv-section{background:var(--pale);padding:32px 0}
-.cv-band{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:0;border:0;border-radius:0;background:transparent}
-.cv-band-copy{max-width:540px}
-.cv-band h2{font-size:1.5rem;letter-spacing:-.5px;margin:0 0 10px}
-.cv-band p{font-size:1rem;margin:0}
-.cv-band-controls{flex-shrink:0}
-.cv-band .actions{align-items:center;gap:20px}
-.cv-band .button{font-size:.9375rem;border-color:#7a9099;background:transparent;min-height:48px}
-.cv-band .button:hover{background:#e4eeee}
-.cv-band .text-link{font-size:.9375rem;padding:12px 0}
-.cv-band .tiny{font-size:.875rem;letter-spacing:0;margin:10px 0 0}
-@media(max-width:1050px){.publication-cards{gap:16px}.publication-card{padding:22px}.publication-card h4{font-size:1.375rem}.cv-band{gap:24px}.cv-band-copy{max-width:460px}}
-@media(max-width:800px){.publication-cards{grid-template-columns:1fr}.publication-card{padding:26px}.publication-card h4{font-size:1.5rem}.publication-card .publication-topic{margin-bottom:14px}.publications-heading{font-size:1.375rem}.publications-section .publications-intro{font-size:1rem;margin-bottom:28px}.cv-band{flex-direction:column;align-items:flex-start;gap:20px}.cv-band-copy{max-width:none}.cv-band-controls{width:100%}.cv-band .actions{gap:12px 20px}.cv-section{padding:28px 0}}
-@media(prefers-reduced-motion:reduce){.publication-card{transition:none}}
+/* Balanced publications and career section, with compact transitions. */
+#projets{padding-bottom:28px}
+#projets .method-strip{margin-top:24px;padding:16px 0 0}
+.resources-section{background:#1F2D3D;color:#fff;padding:44px 0 48px}
+.resources-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.resource-column{display:flex;flex-direction:column;min-width:0}
+.resources-section .eyebrow{font-size:.875rem;letter-spacing:1.5px;color:var(--teal);margin-bottom:16px}
+.resources-section h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:600;letter-spacing:-1px;line-height:1.18;margin:0 0 18px;min-height:2.36em}
+.resources-section .resource-intro{color:#c4d0db;font-size:1rem;line-height:1.65;margin:0 0 26px;min-height:4.95em}
+.publication-teasers{display:grid;gap:12px;flex:1}
+.publication-teaser{border:1px solid #536779;border-radius:10px;padding:17px 22px}
+.publication-teaser p{color:var(--teal);font-weight:600;font-size:.9375rem;margin:0 0 5px}
+.publication-teaser h3{font-size:1.25rem;line-height:1.4;font-weight:550;margin:0;letter-spacing:-.2px}
+.resources-section .button{min-height:48px;font-size:1rem;line-height:1.4;text-align:center;padding:13px 18px}
+.publications-cta{margin-top:20px;width:100%}
+.career-card{border:1px solid #536779;border-radius:10px;padding:24px;display:flex;flex-direction:column;flex:1}
+.career-identity{display:flex;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid #536779}
+.career-identity h3{font-size:1.75rem;line-height:1.3;margin:0 0 4px;font-weight:600}
+.career-identity p{font-size:1.125rem;color:#c4d0db;margin:0}
+.career-document{border:2px solid #9fb4c6;border-radius:8px;color:#c4d0db;padding:12px 9px;font-weight:650;font-size:1rem}
+.career-topics{list-style:none;margin:24px 0 30px;padding:0;display:grid;gap:20px;font-size:1.125rem;color:#f3f6f8}
+.career-topics li{border-left:2px solid #70dfc5;padding-left:14px}
+.career-card .actions{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.career-download{color:var(--teal);border-color:var(--teal);background:transparent}
+.career-download:hover{background:#294454}
+.career-card .cv-note{font-size:.8125rem;color:#b4c3d0;line-height:1.5;margin:12px 0 0}
+.resources-section a:focus-visible{outline-color:var(--teal)}
+@media(max-width:1050px){.resources-layout{gap:28px}.career-card{padding:20px}.resources-section .resource-intro{min-height:6.6em}}
+@media(max-width:800px){
+ #projets{padding-bottom:20px}
+ #projets .method-strip{margin-top:20px;padding:14px 0 0;gap:8px}
+ .resources-section{padding:28px 0 32px}
+ .resources-layout{grid-template-columns:1fr;gap:36px}
+ .resources-section h2{min-height:0;font-size:1.875rem;margin-bottom:14px}
+ .resources-section .resource-intro{min-height:0;margin-bottom:20px}
+ .resources-section .eyebrow{margin-bottom:12px}
+ .publication-teaser{padding:16px 18px}
+ .publication-teaser h3{font-size:1.125rem}
+ .publications-cta{margin-top:16px}
+ .career-identity h3{font-size:1.5rem}
+ .career-topics{gap:16px;margin:22px 0 26px;font-size:1rem}
+ .career-card .actions{grid-template-columns:1fr}
+ #cv{padding-top:28px;border-top:1px solid #536779}
+}
