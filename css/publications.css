@@ -42,3 +42,30 @@
  .career-card .actions{grid-template-columns:1fr}
  #cv{padding-top:28px;border-top:1px solid #536779}
 }
+
+/* Tighter rhythm between the main portfolio sections. */
+#profil{padding-top:64px;padding-bottom:64px}
+#competences{padding-top:64px;padding-bottom:48px}
+#projets{padding-top:48px;padding-bottom:24px}
+#projets .section-heading{margin-bottom:30px}
+#projets .method-strip{margin-top:20px}
+.resources-section{background-color:#1F2D3D;background-image:radial-gradient(circle,rgba(112,223,197,.11) .7px,transparent 1px);background-size:28px 28px;padding-top:38px;padding-bottom:44px}
+.resources-section .eyebrow{margin-bottom:12px}
+.resources-section h2{margin-bottom:14px}
+.resources-section .resource-intro{margin-bottom:18px}
+.publication-teasers{gap:10px}
+.publication-teaser{background:#1F2D3D;padding-top:14px;padding-bottom:14px}
+.career-card{background:#1F2D3D}
+.publications-cta{margin-top:16px}
+#contact{padding-top:64px;padding-bottom:64px}
+@media(max-width:800px){
+ #profil{padding-top:42px;padding-bottom:42px}
+ #competences{padding-top:42px;padding-bottom:30px}
+ #projets{padding-top:30px;padding-bottom:16px}
+ #projets .section-heading{margin-bottom:22px}
+ #projets .method-strip{margin-top:14px;padding-top:12px}
+ .resources-section{padding-top:24px;padding-bottom:28px}
+ .resources-section .resource-intro{margin-bottom:16px}
+ #cv{padding-top:24px}
+ #contact{padding-top:42px;padding-bottom:42px}
+}
