@@ -13,7 +13,7 @@
     languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
     nav.setAttribute('aria-label', lang === 'fr' ? 'Navigation principale' : 'Main navigation');
     menu.setAttribute('aria-label', lang === 'fr' ? 'Afficher ou masquer le menu' : 'Show or hide menu');
-    document.title = 'Achraf Zekri | ' + (lang === 'fr' ? 'Contrôleur de gestion junior' : 'Junior Management Controller');
+    document.title = 'Achraf Zekri | ' + (lang === 'fr' ? 'Contrôleur de gestion' : 'Management Controller');
     document.querySelector('meta[name="description"]').content = lang === 'fr' ? 'Achraf Zekri à Tanger : contrôle de gestion, analyse des coûts, reporting et data analytics. Découvrez mon parcours et mes projets.' : 'Achraf Zekri in Tangier: management control, cost analysis, reporting and data analytics. Explore my background and projects.';
     document.dispatchEvent(new CustomEvent('portfolio:language', {detail: lang}));
     try { localStorage.setItem('portfolio_language', lang); } catch (_) { /* Storage can be disabled. */ }
