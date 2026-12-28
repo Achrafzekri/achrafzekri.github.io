@@ -101,6 +101,23 @@ dialog{border:0;border-radius:8px;padding:1rem;max-width:96vw;max-height:95vh;ba
 .portfolio-contact{border:1px solid #dbe4e7;border-radius:4px;padding:11px 20px}
 @media(max-width:900px){.portfolio-header-inner{gap:18px;padding:20px 24px}.portfolio-links{gap:18px}.portfolio-name{font-size:18px}.portfolio-monogram{font-size:32px}}
 @media(max-width:760px){.portfolio-header-inner{flex-wrap:wrap;padding:18px 16px;gap:14px}.portfolio-links{width:100%;gap:10px 18px;justify-content:flex-start}.portfolio-links a{font-size:14px}.portfolio-contact{padding:7px 12px}}
+
+/* Five report views: sticky pills beneath the floating portfolio header. */
+.portfolio-header{position:sticky;top:0;z-index:40;padding:10px 14px;background:transparent;border:0}
+.portfolio-header-inner{padding:14px 24px;border:1px solid #dbe4e7;border-radius:16px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(31,45,61,.12)}
+.portfolio-links{gap:8px}
+.portfolio-links a{display:inline-flex;align-items:center;min-height:42px;padding:7px 12px;border-radius:999px;transition:background-color .2s,color .2s}
+.portfolio-links a:hover,.portfolio-links a[aria-current="page"]{background:#e8f2f0;color:#176657}
+.portfolio-contact{border-radius:12px!important}
+.report-tabs-shell{position:sticky;top:var(--transport-tabs-top,94px);z-index:30;background:rgba(244,246,248,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(31,45,61,.08)}
+.report-tabs{display:flex;gap:8px;align-items:center;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-top:10px;padding-bottom:10px}
+.report-tabs a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 17px;border:1px solid #cbd5dc;border-radius:999px;background:#fff;color:#243044;font:600 .92rem/1.3 var(--head);text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.report-tabs a:hover{border-color:#2f5f8f;background:#e9f2f5}
+.report-tabs a[aria-current="location"]{background:#102b3c;border-color:#102b3c;color:#fff}
+main section[id],.report-view{scroll-margin-top:var(--transport-scroll-offset,178px)}
+@media(max-width:900px){.portfolio-header-inner{gap:12px;padding:12px 18px}.portfolio-links{gap:2px}.portfolio-links a{padding:6px 9px}.report-tabs{padding-left:16px;padding-right:16px}}
+@media(max-width:760px){.portfolio-header{padding:8px}.portfolio-header-inner{padding:10px 14px;border-radius:14px}.portfolio-links{gap:0 4px}.portfolio-links a{font-size:14px;min-height:38px}.report-tabs{gap:6px}.report-tabs a{min-height:40px;padding:7px 14px}}
+@media(prefers-reduced-motion:reduce){.portfolio-links a,.report-tabs a{transition:none}}
 </style>
 </head>
 <body><a class="skip" href="#contenu">Aller au contenu</a>
@@ -111,7 +128,7 @@ dialog{border:0;border-radius:8px;padding:1rem;max-width:96vw;max-height:95vh;ba
       <span class="portfolio-name">Achraf Zekri<small>CONTRÔLEUR DE GESTION</small></span>
     </a>
     <nav class="portfolio-links" aria-label="Navigation vers le portfolio">
-      <a href="../#profil">À propos</a><a href="../#competences">Compétences</a><a href="../#projets">Projets</a><a href="../#cv">CV</a><a class="portfolio-contact" href="../#contact">Contact</a>
+      <a href="../#profil">À propos</a><a href="../#competences">Compétences</a><a href="../#projets" aria-current="page">Projets</a><a href="../#cv">CV</a><a class="portfolio-contact" href="../#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -124,6 +141,7 @@ dialog{border:0;border-radius:8px;padding:1rem;max-width:96vw;max-height:95vh;ba
   </div>
 </header>
 
+<nav class="report-tabs-shell" aria-label="Naviguer entre les cinq vues du reporting"><div class="wrap report-tabs"><a href="#synthese">Synthèse</a><a href="#clients">Clients</a><a href="#flotte">Flotte</a><a href="#exploitation">Exploitation</a><a href="#pl">P&amp;L</a></div></nav>
 <nav class="section-nav" aria-label="Sommaire de l’étude de cas"><button class="toc-toggle" aria-expanded="false" aria-controls="toc-list" type="button">Sommaire</button><ul id="toc-list"><li><a href="#demande" aria-label="La demande du directeur général"><span class="toc-label">La demande du directeur général</span><span class="toc-line" aria-hidden="true"></span></a></li><li><a href="#reponse" aria-label="Ma réponse : non, pas à ce stade"><span class="toc-label">Ma réponse : non, pas à ce stade</span><span class="toc-line" aria-hidden="true"></span></a></li><li><a href="#rapport" aria-label="Le reporting, du constat à l’action en cinq pages"><span class="toc-label">Le reporting, du constat à l’action en cinq pages</span><span class="toc-line" aria-hidden="true"></span></a></li><li><a href="#actions" aria-label="Les actions que je propose"><span class="toc-label">Les actions que je propose</span><span class="toc-line" aria-hidden="true"></span></a></li><li><a href="#methode" aria-label="Le travail derrière les chiffres"><span class="toc-label">Le travail derrière les chiffres</span><span class="toc-line" aria-hidden="true"></span></a></li><li><a href="#annexes" aria-label="Pour approfondir"><span class="toc-label">Pour approfondir</span><span class="toc-line" aria-hidden="true"></span></a></li><li><a href="#contact-projet" aria-label="Consulter le classeur ou échanger sur le projet"><span class="toc-label">Consulter le classeur ou échanger sur le projet</span><span class="toc-line" aria-hidden="true"></span></a></li></ul></nav>
 <main class="wrap" id="contenu">
   <section id="demande">
@@ -148,27 +166,27 @@ dialog{border:0;border-radius:8px;padding:1rem;max-width:96vw;max-height:95vh;ba
     <h2>Le reporting, du constat à l’action en cinq pages</h2>
     <p class="role">Deux vues principales et trois analyses complémentaires. Cliquez sur une capture pour l’agrandir. Les filtres interactifs sont disponibles dans le classeur Excel.</p>
 
-    <figure>
+    <figure id="synthese" class="report-view">
       <a href="img/p1-synthese.png"><img src="img/p1-synthese.png" alt="Page 1 du rapport : pont financier du CA au résultat, évolution mensuelle du CA et quatre constats avec actions" loading="lazy"></a>
       <figcaption><h3>Page 1 : synthèse de direction</h3>Un pont financier du CA au résultat, la comparaison mensuelle avec l’année précédente et quatre constats, chacun accompagné d’une action proposée et d’un responsable.</figcaption>
     </figure>
 
-<details class="report-detail"><summary>Page 2 · Clients et rentabilité</summary>    <figure>
+<details id="clients" class="report-detail report-view"><summary>Page 2 · Clients et rentabilité</summary>    <figure>
       <a href="img/p2-clients.png"><img src="img/p2-clients.png" alt="Page 2 du rapport : CA et marge par client, répartition par secteur" loading="lazy"></a>
       <figcaption><h3>Page 2 : clients et rentabilité</h3>Les six clients pèsent chacun entre 15,5 % et 17,3 % du CA, avec un taux de marge directe compris entre 43,7 % et 46,5 %. Cette répartition très homogène reflète une limite des données simulées. La vue permet de cibler les analyses par couple client–trajet, sans démontrer à elle seule la cause de l’évolution annuelle du résultat.</figcaption>
     </figure></details>
 
-<details class="report-detail"><summary>Page 3 · Flotte et coûts</summary>    <figure>
+<details id="flotte" class="report-detail report-view"><summary>Page 3 · Flotte et coûts</summary>    <figure>
       <a href="img/p3-flotte.png"><img src="img/p3-flotte.png" alt="Page 3 du rapport : coûts de maintenance, carburant, péages et kilomètres par camion" loading="lazy"></a>
       <figcaption><h3>Page 3 : flotte et coûts</h3>Le camion T007 a coûté 40 469 MAD de maintenance, contre environ 16 000 MAD pour les autres. Sur la flotte propre, 44,9 % des kilomètres sont parcourus à vide (95 711 sur 213 308 km), pour une utilisation de 70,2 %.</figcaption>
     </figure></details>
 
-<details class="report-detail"><summary>Page 4 · Exploitation et sous-traitance</summary>    <figure>
+<details id="exploitation" class="report-detail report-view"><summary>Page 4 · Exploitation et sous-traitance</summary>    <figure>
       <a href="img/p4-exploitation.png"><img src="img/p4-exploitation.png" alt="Page 4 du rapport : voyages, annulations, CA et marge par trajet, flotte propre contre sous-traitance" loading="lazy"></a>
       <figcaption><h3>Page 4 : exploitation et sous-traitance</h3>La sous-traitance représente 40 % des voyages terminés. Sur Tanger–Kénitra, la marge directe par voyage est de 563 MAD en sous-traitance contre 2 046 MAD en flotte propre. Les périmètres de coûts diffèrent : une comparaison à coût complet reste nécessaire.</figcaption>
     </figure></details>
 
-    <figure>
+    <figure id="pl" class="report-view">
       <div class="pair">
         <a href="img/p5-resultat.png"><img src="img/p5-resultat.png" alt="Page 5 du rapport : compte de résultat mensuel et cumul, réel contre année précédente" loading="lazy"></a>
         <a href="img/p5-ecarts.png"><img src="img/p5-ecarts.png" alt="Page 5 du rapport : principaux écarts de charges en cumul" loading="lazy"></a>
@@ -247,5 +265,46 @@ document.addEventListener('click',e=>{if(!toc.contains(e.target))closeToc();});
 let framePending=false;
 function updateSection(){let current=tocLinks[0];for(const a of tocLinks){if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<=innerHeight*.35)current=a;}tocLinks.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});framePending=false;}
 window.addEventListener('scroll',()=>{if(!framePending){framePending=true;requestAnimationFrame(updateSection);}},{passive:true});window.addEventListener('resize',updateSection);updateSection();
+
+const reportTabs = document.querySelector('.report-tabs-shell');
+const reportLinks = [...reportTabs.querySelectorAll('a[href^="#"]')];
+const reportViews = reportLinks.map(a => document.getElementById(a.hash.slice(1)));
+const reportSection = document.getElementById('rapport');
+const portfolioHeader = document.querySelector('.portfolio-header');
+let reportFrame = 0;
+function positionReportMenus(){
+  const headerBottom = Math.max(0, portfolioHeader.getBoundingClientRect().bottom);
+  document.documentElement.style.setProperty('--transport-tabs-top', Math.round(headerBottom + 7) + 'px');
+  document.documentElement.style.setProperty('--transport-scroll-offset', Math.round(headerBottom + reportTabs.offsetHeight + 22) + 'px');
+}
+function updateReportTab(){
+  reportFrame = 0;
+  positionReportMenus();
+  const threshold = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--transport-scroll-offset')) + 12;
+  const reportRect = reportSection.getBoundingClientRect();
+  let active = null;
+  if (reportRect.top <= threshold && reportRect.bottom > threshold) {
+    active = reportLinks[0];
+    reportViews.forEach((view, index) => { if (view.getBoundingClientRect().top <= threshold) active = reportLinks[index]; });
+  }
+  reportLinks.forEach(link => {
+    if (link === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleReportTab(){if(!reportFrame)reportFrame=requestAnimationFrame(updateReportTab);}
+reportLinks.forEach((link,index) => link.addEventListener('click', () => {
+  if (reportViews[index].tagName === 'DETAILS') reportViews[index].open = true;
+  scheduleReportTab();
+}));
+window.addEventListener('scroll',scheduleReportTab,{passive:true});
+window.addEventListener('resize',scheduleReportTab);
+window.addEventListener('load',updateReportTab);
+if ('ResizeObserver' in window) {
+  new ResizeObserver(scheduleReportTab).observe(portfolioHeader);
+  new ResizeObserver(scheduleReportTab).observe(reportTabs);
+}
+updateReportTab();
+
 </script></body>
 </html>
