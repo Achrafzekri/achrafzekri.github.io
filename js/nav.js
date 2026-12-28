@@ -9,6 +9,7 @@
   let frame = 0;
   function update() {
     frame = 0;
+    header.classList.toggle('is-compact', window.scrollY > 120);
     const line = header.getBoundingClientRect().bottom + 64;
     let active = null;
     for (const entry of entries) {
