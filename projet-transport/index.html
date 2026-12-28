@@ -118,6 +118,17 @@ main section[id],.report-view{scroll-margin-top:var(--transport-scroll-offset,17
 @media(max-width:900px){.portfolio-header-inner{gap:12px;padding:12px 18px}.portfolio-links{gap:2px}.portfolio-links a{padding:6px 9px}.report-tabs{padding-left:16px;padding-right:16px}}
 @media(max-width:760px){.portfolio-header{padding:8px}.portfolio-header-inner{padding:10px 14px;border-radius:14px}.portfolio-links{gap:0 4px}.portfolio-links a{font-size:14px;min-height:38px}.report-tabs{gap:6px}.report-tabs a{min-height:40px;padding:7px 14px}}
 @media(prefers-reduced-motion:reduce){.portfolio-links a,.report-tabs a{transition:none}}
+/* The project header follows the same compact floating state as the portfolio. */
+.portfolio-header-inner{transition:max-width .22s,padding .22s,background-color .22s,box-shadow .22s}
+.portfolio-header.is-compact{padding:7px 10px}
+.portfolio-header.is-compact .portfolio-header-inner{max-width:850px;min-height:58px;gap:10px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 8px 24px rgba(16,43,60,.16)}
+.portfolio-header.is-compact .portfolio-name{display:none}
+.portfolio-header.is-compact .portfolio-monogram{display:flex;align-items:center;justify-content:center;width:43px;height:43px;padding:0;border:0;border-radius:50%;background:#102b3c;color:#fff;font-size:17px;letter-spacing:-1.4px}
+.portfolio-header.is-compact .portfolio-monogram span{color:#70dfc5}
+.portfolio-header.is-compact .portfolio-links{gap:2px}
+.portfolio-header.is-compact .portfolio-links a{min-height:38px;padding:7px 9px;font-size:13px}
+@media(max-width:760px){.portfolio-header.is-compact .portfolio-header-inner{flex-wrap:wrap;border-radius:18px}.portfolio-header.is-compact .portfolio-links{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}.portfolio-header.is-compact .portfolio-links a{flex:0 0 auto;min-height:42px}}
+@media(prefers-reduced-motion:reduce){.portfolio-header-inner{transition:none}}
 </style>
 </head>
 <body><a class="skip" href="#contenu">Aller au contenu</a>
@@ -279,6 +290,7 @@ function positionReportMenus(){
 }
 function updateReportTab(){
   reportFrame = 0;
+  portfolioHeader.classList.toggle('is-compact', window.scrollY > 120);
   positionReportMenus();
   const threshold = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--transport-scroll-offset')) + 12;
   const reportRect = reportSection.getBoundingClientRect();
@@ -308,3 +320,4 @@ updateReportTab();
 
 </script></body>
 </html>
+
