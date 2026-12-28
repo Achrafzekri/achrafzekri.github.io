@@ -12,3 +12,18 @@ body > header .header{min-height:76px;padding:0 20px;border:1px solid #dbe4e7;bo
 @media(max-width:800px){body > header{padding:8px 0}body > header .header{min-height:70px;padding:10px 14px;gap:10px}#navigation{width:100%;justify-content:flex-start;gap:4px 8px;padding:6px 0 4px}#navigation a{min-height:42px}.menu{min-height:42px;border-radius:9px;font-size:14px}}
 @media(max-width:430px){body > header .header{padding:9px 10px}.brand{font-size:14px}.brand small{font-size:7px}.monogram{font-size:23px}.languages button{min-width:32px;padding:4px}.menu{padding:6px 8px}}
 @media(prefers-reduced-motion:reduce){#navigation a{transition:none}}
+
+/* Compact state after the introduction, with the language selector retained. */
+body > header .header{transition:max-width .22s,padding .22s,min-height .22s,background-color .22s,box-shadow .22s}
+body > header.is-compact{padding:7px 0}
+body > header.is-compact .header{width:min(820px,calc(100% - 24px));min-height:58px;gap:10px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 8px 24px rgba(16,43,60,.16)}
+body > header.is-compact .brand>span:last-child{display:none}
+body > header.is-compact .monogram{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:43px;height:43px;padding:0;border:0;border-radius:50%;background:#102b3c;color:#fff;font-size:17px;letter-spacing:-1.4px}
+body > header.is-compact .monogram span{color:#70dfc5}
+body > header.is-compact #navigation{gap:2px}
+body > header.is-compact #navigation a{min-height:38px;padding:7px 9px;font-size:13px}
+body > header.is-compact .languages button{min-height:32px;min-width:34px;padding:4px 6px}
+@media(max-width:800px){body > header.is-compact .header{min-height:56px;border-radius:19px}body > header.is-compact #navigation{order:3;width:100%;padding:6px 4px 4px}body > header.is-compact #navigation.open{display:flex}body > header.is-compact #navigation a{min-height:42px}.menu{min-height:40px}}
+@media(prefers-reduced-motion:reduce){body > header .header{transition:none}}
+
+
